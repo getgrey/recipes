@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta property="og:image" content="dishes/plate.jpg">
 <title>Recipe</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -36,6 +35,7 @@ ul,ol{padding-left:1.3em}li{margin:6px 0}
   var ld={"@context":"https://schema.org","@type":"Recipe","name":r.n,"image":[img],"description":r.d||undefined,"recipeYield":r.y||undefined,"totalTime":iso(r.t),
     "recipeIngredient":r.i||[],"recipeInstructions":(r.s||[]).map(function(s){return{"@type":"HowToStep","text":s}}),
     "nutrition":r.k?{"@type":"NutritionInformation","calories":Math.round(r.k)+" calories","proteinContent":Math.round(r.p)+" g","carbohydrateContent":Math.round(r.c)+" g","fatContent":Math.round(r.f)+" g"}:undefined};
+  var og=document.createElement('meta');og.setAttribute('property','og:image');og.content=img;document.head.appendChild(og);
   var s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify(ld);document.head.appendChild(s);
   document.title=r.n;
   var m=document.getElementById('r');m.textContent='';
