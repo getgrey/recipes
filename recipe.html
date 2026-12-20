@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;font:18px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:light-dark(#fff,#191919);color:light-dark(#37352f,#eee)}
+main{max-width:680px;margin:0 auto;padding:32px 20px 60px}
+h1{font-size:34px;line-height:1.15;margin:0 0 8px}
+.meta{color:light-dark(#787774,#9b9a97);margin:0 0 20px}
+.mac{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 24px;color:light-dark(#787774,#9b9a97)}
+.mac b{color:inherit;font-weight:600;color:light-dark(#37352f,#eee)}
+h2{font-size:22px;margin:28px 0 8px}
+ul,ol{padding-left:1.3em}li{margin:6px 0}
+</style>
+</head>
+<body>
+<main id="r"><p>Open this page from the Pantry drawdown app to see a recipe.</p></main>
+<script>
+(function(){
+  var h=location.hash.slice(1);if(!h)return;
+  try{
+    var b=atob(h.replace(/-/g,'+').replace(/_/g,'/')),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+    var r=JSON.parse(new TextDecoder().decode(u));
+  }catch(e){return}
+  function iso(t){var m=String(t||'').match(/(\d+)\s*h/i),n=String(t||'').match(/(\d+)\s*min/i);var hh=m?+m[1]:0,mm=n?+n[1]:0;return hh||mm?'PT'+(hh?hh+'H':'')+(mm?mm+'M':''):undefined}
+  var ld={"@context":"https://schema.org","@type":"Recipe","name":r.n,"description":r.d||undefined,"recipeYield":r.y||undefined,"totalTime":iso(r.t),
+    "recipeIngredient":r.i||[],"recipeInstructions":(r.s||[]).map(function(s){return{"@type":"HowToStep","text":s}}),
+    "nutrition":r.k?{"@type":"NutritionInformation","calories":Math.round(r.k)+" calories","proteinContent":Math.round(r.p)+" g","carbohydrateContent":Math.round(r.c)+" g","fatContent":Math.round(r.f)+" g"}:undefined};
+  var s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify(ld);document.head.appendChild(s);
+  document.title=r.n;
+  var m=document.getElementById('r');m.textContent='';
+  function el(t,txt,p){var e=document.createElement(t);if(txt!=null)e.textContent=txt;(p||m).appendChild(e);return e}
+  el('h1',r.n);
+  el('p',[r.y,r.t].filter(Boolean).join(' · '),null).className='meta';
+  if(r.k){var mc=el('p');mc.className='mac';[['kcal',Math.round(r.k)],['protein',Math.round(r.p)+' g'],['carbs',Math.round(r.c)+' g'],['fat',Math.round(r.f)+' g']].forEach(function(x){var sp=el('span',null,mc);el('b',String(x[1]),sp);sp.appendChild(document.createTextNode(' '+x[0]))})}
+  if(r.d)el('p',r.d);
+  el('h2','Ingredients');var ul=el('ul');(r.i||[]).forEach(function(x){el('li',x,ul)});
+  el('h2','Steps');var ol=el('ol');(r.s||[]).forEach(function(x){el('li',x,ol)});
+})();
+</script>
+</body>
+</html>
