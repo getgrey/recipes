@@ -42,7 +42,7 @@ ul,ol{padding-left:1.3em}li{margin:6px 0}
   function el(t,txt,p){var e=document.createElement(t);if(txt!=null)e.textContent=txt;(p||m).appendChild(e);return e}
   var im=el('img');im.className='hero';im.alt='';im.src=img;
   el('h1',r.n);
-  el('p',[r.y,r.t].filter(Boolean).join(', '),null).className='meta';
+  el('p',[r.t,r.y].filter(Boolean).join(', '),null).className='meta';
   if(r.k){var mc=el('p');mc.className='mac';[['kcal',Math.round(r.k)],['protein',Math.round(r.p)+' g'],['carbs',Math.round(r.c)+' g'],['fat',Math.round(r.f)+' g']].forEach(function(x){var sp=el('span',null,mc);el('b',String(x[1]),sp);sp.appendChild(document.createTextNode(' '+x[0]))})}
   if(r.d)el('p',r.d);
   el('h2','Ingredients');var ul=el('ul');(r.i||[]).forEach(function(x){el('li',x,ul)});
